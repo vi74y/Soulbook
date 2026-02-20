@@ -1,0 +1,313 @@
+.post-card {
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.post-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.post-avatar-wrapper {
+    position: relative;
+}
+
+.post-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-purple);
+}
+
+.post-zodiac-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -4px;
+    font-size: 0.7rem;
+    background: var(--bg-secondary);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-subtle);
+}
+
+.post-author-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.post-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.post-content {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+}
+
+.post-image-wrapper {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 14px;
+    background: var(--bg-card);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.post-image {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: cover;
+    transition: transform var(--transition-slow), filter 0.5s ease;
+    display: block;
+}
+
+.post-image-wrapper.hidden .post-image {
+    filter: blur(20px) brightness(0.7);
+    transform: scale(1.1);
+}
+
+.post-image-wrapper.revealed .post-image {
+    filter: blur(0) brightness(1);
+    transform: scale(1);
+}
+
+.post-image-wrapper.revealed .post-image:hover {
+    transform: scale(1.02);
+}
+
+/* Reveal Overlay Styles */
+.reveal-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 10;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.post-image-wrapper.revealing .reveal-overlay {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.reveal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.reveal-icon-ring {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reveal-eye {
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    transition: transform 0.3s ease;
+}
+
+.post-image-wrapper.revealing .reveal-eye {
+    transform: scale(1.2);
+}
+
+.reveal-progress-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.reveal-bg,
+.reveal-fill {
+    fill: none;
+    stroke-width: 8;
+}
+
+.reveal-bg {
+    stroke: rgba(255, 255, 255, 0.2);
+}
+
+.reveal-fill {
+    stroke: var(--accent-purple);
+    stroke-linecap: round;
+    stroke-dasharray: 289;
+    /* 2 * pi * 46 */
+    stroke-dashoffset: 289;
+    transition: stroke-dashoffset 0s;
+    /* Instant reset */
+}
+
+/* When revealing, animate the stroke offset to 0 over 1.5s */
+.post-image-wrapper.revealing .reveal-fill {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.5s linear;
+}
+
+.reveal-content span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+}
+
+.post-image-wrapper.revealing .reveal-content span {
+    opacity: 0;
+}
+
+.post-stats {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-top: 10px;
+}
+
+.post-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    transition: all var(--transition-base);
+    cursor: pointer;
+    flex: 1;
+    justify-content: center;
+}
+
+.post-action-btn:last-child {
+    flex: 0;
+}
+
+.post-action-btn:hover {
+    background: var(--bg-glass-hover);
+    color: var(--text-primary);
+}
+
+.post-action-btn.liked {
+    color: var(--accent-pink);
+}
+
+.post-action-btn.saved {
+    color: var(--accent-gold);
+}
+
+.post-comments {
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 10px;
+    animation: fadeIn 0.3s ease;
+}
+
+.post-comment {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.comment-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.comment-body {
+    background: var(--bg-glass);
+    padding: 8px 14px;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.comment-author {
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.comment-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.comment-time {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.comment-input-wrapper {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.comment-input {
+    flex: 1;
+    padding: 10px 16px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+}
+
+.comment-input::placeholder {
+    color: var(--text-muted);
+}
+
+.comment-send {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .post-action-btn span {
+        display: none;
+    }
+
+    .post-action-btn {
+        padding: 8px 12px;
+    }
+}

@@ -1,0 +1,129 @@
+.storybar {
+    margin-bottom: 24px;
+}
+
+.storybar-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 8px 4px;
+    scrollbar-width: none;
+    padding-bottom: 12px;
+}
+
+.storybar-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.story-item {
+    position: relative;
+    width: 110px;
+    height: 180px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.story-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.story-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.story-item:hover .story-bg {
+    transform: scale(1.05);
+}
+
+.story-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+.story-add .story-bg {
+    opacity: 0.6;
+}
+
+.story-profile-top {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.story-avatar-ring {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding: 2px;
+    background: var(--border-subtle);
+    z-index: 2;
+}
+
+.story-item.unseen .story-avatar-ring {
+    background: var(--gradient-primary);
+}
+
+.story-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--bg-card);
+    object-fit: cover;
+}
+
+.story-zodiac {
+    background: var(--bg-glass);
+    backdrop-filter: blur(4px);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: var(--radius-full);
+    margin-left: -10px;
+    margin-top: 20px;
+    z-index: 3;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.story-add-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent-purple);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--bg-card);
+    box-shadow: 0 4px 10px rgba(139, 92, 246, 0.4);
+    z-index: 2;
+}
+
+.story-name {
+    position: absolute;
+    bottom: 12px;
+    left: 10px;
+    right: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: white;
+    z-index: 2;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

@@ -1,0 +1,79 @@
+.create-post {
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.create-post-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.create-post-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-purple);
+    flex-shrink: 0;
+}
+
+.create-post-input-wrapper {
+    flex: 1;
+}
+
+.create-post-input {
+    width: 100%;
+    padding: 12px 18px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border-radius: var(--radius-full);
+    font-size: 0.9rem;
+    transition: all var(--transition-base);
+}
+
+.create-post-input::placeholder {
+    color: var(--text-muted);
+}
+
+.create-post-input:focus {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.1);
+}
+
+.create-post-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.create-post-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    flex: 1;
+    justify-content: center;
+}
+
+.create-post-action:hover {
+    background: var(--bg-glass-hover);
+}
+
+@media (max-width: 768px) {
+    .hide-mobile {
+        display: none;
+    }
+
+    .create-post-action span {
+        display: none;
+    }
+}

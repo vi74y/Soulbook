@@ -60,14 +60,9 @@
 }
 
 .post-image-wrapper {
-    position: relative;
     border-radius: var(--radius-md);
     overflow: hidden;
     margin-bottom: 14px;
-    background: var(--bg-card);
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
 }
 
 .post-image {
@@ -75,115 +70,14 @@
     height: auto;
     max-height: 420px;
     object-fit: cover;
-    transition: transform var(--transition-slow), filter 0.5s ease;
-    display: block;
+    transition: transform var(--transition-slow);
 }
 
-.post-image-wrapper.hidden .post-image {
-    filter: blur(20px) brightness(0.7);
-    transform: scale(1.1);
-}
-
-.post-image-wrapper.revealed .post-image {
-    filter: blur(0) brightness(1);
-    transform: scale(1);
-}
-
-.post-image-wrapper.revealed .post-image:hover {
+.post-image:hover {
     transform: scale(1.02);
 }
 
-/* Reveal Overlay Styles */
-.reveal-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.4);
-    z-index: 10;
-    pointer-events: none;
-    transition: opacity 0.5s ease;
-}
 
-.post-image-wrapper.revealing .reveal-overlay {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-.reveal-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    color: white;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-.reveal-icon-ring {
-    position: relative;
-    width: 60px;
-    height: 60px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.reveal-eye {
-    position: relative;
-    z-index: 2;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
-    transition: transform 0.3s ease;
-}
-
-.post-image-wrapper.revealing .reveal-eye {
-    transform: scale(1.2);
-}
-
-.reveal-progress-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    transform: rotate(-90deg);
-}
-
-.reveal-bg,
-.reveal-fill {
-    fill: none;
-    stroke-width: 8;
-}
-
-.reveal-bg {
-    stroke: rgba(255, 255, 255, 0.2);
-}
-
-.reveal-fill {
-    stroke: var(--accent-purple);
-    stroke-linecap: round;
-    stroke-dasharray: 289;
-    /* 2 * pi * 46 */
-    stroke-dashoffset: 289;
-    transition: stroke-dashoffset 0s;
-    /* Instant reset */
-}
-
-/* When revealing, animate the stroke offset to 0 over 1.5s */
-.post-image-wrapper.revealing .reveal-fill {
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset 1.5s linear;
-}
-
-.reveal-content span {
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    opacity: 0.9;
-    transition: opacity 0.3s ease;
-}
-
-.post-image-wrapper.revealing .reveal-content span {
-    opacity: 0;
-}
 
 .post-stats {
     display: flex;

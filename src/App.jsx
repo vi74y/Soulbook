@@ -10,6 +10,8 @@ import Profile from './pages/Profile';
 import Discover from './pages/Discover';
 import Horoscope from './pages/Horoscope';
 import Messages from './pages/Messages';
+import InvitationStudio from './pages/InvitationStudio';
+import InvitationEditor from './components/InvitationEditor';
 import './App.css';
 
 function AppLayout() {
@@ -39,6 +41,8 @@ function AppLayout() {
           <Route path="/discover" element={<Discover />} />
           <Route path="/horoscope" element={<Horoscope />} />
           <Route path="/messages" element={<Messages />} />
+          <Route path="/invitation-studio" element={<InvitationStudio />} />
+          <Route path="/invitation-editor" element={<InvitationEditor />} />
         </Routes>
       </main>
     </>

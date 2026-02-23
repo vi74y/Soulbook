@@ -9,33 +9,12 @@ export default function PostCard({ post }) {
     const [saved, setSaved] = useState(false);
     const [showComments, setShowComments] = useState(false);
 
-    const [isRevealed, setIsRevealed] = useState(!post.image); // Auto-reveal if no image
-    const [isRevealing, setIsRevealing] = useState(false);
-    const revealTimer = useRef(null);
-
     const author = getUserById(post.userId);
     const zodiac = zodiacSigns.find(z => z.name === author.zodiac);
 
     const handleLike = () => {
         setLiked(!liked);
         setLikeCount(prev => liked ? prev - 1 : prev + 1);
-    };
-
-    const handlePointerDown = () => {
-        if (isRevealed) return;
-        setIsRevealing(true);
-        window.navigator.vibrate?.(50); // Small haptic feedback if supported
-        revealTimer.current = setTimeout(() => {
-            setIsRevealing(false);
-            setIsRevealed(true);
-            window.navigator.vibrate?.([50, 50, 50]); // Success haptic
-        }, 1500); // 1.5 seconds to reveal
-    };
-
-    const handlePointerUp = () => {
-        if (isRevealed) return;
-        setIsRevealing(false);
-        if (revealTimer.current) clearTimeout(revealTimer.current);
     };
 
     return (
@@ -61,29 +40,8 @@ export default function PostCard({ post }) {
             <p className="post-content">{post.content}</p>
 
             {post.image && (
-                <div
-                    className={`post-image-wrapper ${isRevealing ? 'revealing' : ''} ${isRevealed ? 'revealed' : 'hidden'}`}
-                    onPointerDown={handlePointerDown}
-                    onPointerUp={handlePointerUp}
-                    onPointerLeave={handlePointerUp}
-                    onContextMenu={e => e.preventDefault()} // prevent context menu on mobile long press
-                >
+                <div className="post-image-wrapper">
                     <img src={post.image} alt="Post" className="post-image" />
-
-                    {!isRevealed && (
-                        <div className="reveal-overlay">
-                            <div className="reveal-content">
-                                <div className="reveal-icon-ring">
-                                    <Eye size={24} className="reveal-eye" />
-                                    <svg viewBox="0 0 100 100" className="reveal-progress-svg">
-                                        <circle cx="50" cy="50" r="46" className="reveal-bg" />
-                                        <circle cx="50" cy="50" r="46" className="reveal-fill" />
-                                    </svg>
-                                </div>
-                                <span>Hold to Reveal</span>
-                            </div>
-                        </div>
-                    )}
                 </div>
             )}
 

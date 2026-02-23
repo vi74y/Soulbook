@@ -1,5 +1,6 @@
 .discover-page {
-    max-width: 700px;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
 .discover-header {
@@ -18,10 +19,13 @@
 
 .discover-filters {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     padding: 20px;
     margin-bottom: 24px;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
 }
 
 .filter-group {
@@ -66,620 +70,440 @@
 }
 
 .filter-range .filter-input {
-    width: 80px;
+    width: 60px;
 }
 
-.discover-content {
-    display: flex;
-    flex-direction: column;
+
+/* -------------------------------------
+   3-REEL COSMIC SLOT MACHINE LAYOUT
+-------------------------------------- */
+.discover-cosmic-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr 340px;
+    gap: 30px;
     align-items: center;
-    gap: 32px;
-    padding-bottom: 40px;
+    height: 620px;
+    max-height: 75vh;
+    padding: 20px 0;
 }
 
-.discover-card {
-    width: 100%;
-    max-width: 440px;
-    overflow: hidden;
-    background: var(--bg-card);
-    transition: transform 0.2s ease;
-}
-
-.discover-card:hover {
-    transform: translateY(-4px);
-}
-
-.discover-card-image {
-    position: relative;
-    height: 280px;
-    background: var(--gradient-cosmic);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.discover-card-image img {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    border: 4px solid rgba(255, 255, 255, 0.2);
-    object-fit: cover;
-}
-
-.discover-card-overlay {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-}
-
-.discover-compat-ring {
-    position: relative;
-    width: 64px;
-    height: 64px;
-}
-
-.compat-svg {
-    width: 100%;
-    height: 100%;
-    transform: rotate(-90deg);
-}
-
-.compat-bg {
-    fill: none;
-    stroke: rgba(255, 255, 255, 0.1);
-    stroke-width: 6;
-}
-
-.compat-fill {
-    fill: none;
-    stroke: var(--accent-purple);
-    stroke-width: 6;
-    stroke-linecap: round;
-    transition: stroke-dashoffset 1s ease;
-}
-
-.compat-score {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: white;
-}
-
-.discover-card-info {
-    padding: 20px;
-}
-
-.discover-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 8px;
-}
-
-.discover-card-name {
-    font-size: 1.2rem;
-    font-weight: 700;
-}
-
-.discover-card-zodiac {
-    font-size: 0.85rem;
-    color: var(--accent-purple);
-}
-
-.online-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--accent-green);
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
-}
-
-.discover-card-bio {
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-    margin-bottom: 12px;
-}
-
-.discover-card-details {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 16px;
-}
-
-.discover-card-details span {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-}
-
-.discover-score-breakdown {
-    background: var(--bg-glass);
-    border-radius: var(--radius-md);
-    padding: 16px;
-    margin-bottom: 16px;
-}
-
-.discover-score-breakdown h4 {
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-    margin-bottom: 12px;
-    font-weight: 600;
-}
-
-.score-bars {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.score-bar-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-}
-
-.score-bar-item span:first-child {
-    width: 72px;
-    flex-shrink: 0;
-}
-
-.score-bar-item span:last-child {
-    width: 36px;
-    text-align: right;
-    font-weight: 600;
-    color: var(--text-secondary);
-}
-
-.score-bar-track {
-    flex: 1;
-    height: 6px;
-    border-radius: var(--radius-full);
-    background: var(--bg-input);
-    overflow: hidden;
-}
-
-.score-bar-fill {
-    height: 100%;
-    border-radius: var(--radius-full);
-    transition: width 1s ease;
-}
-
-.score-bar-fill.purple {
-    background: var(--gradient-primary);
-}
-
-.score-bar-fill.pink {
-    background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple));
-}
-
-.score-bar-fill.gold {
-    background: var(--gradient-gold);
-}
-
-.discover-interests {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.interest-tag {
-    padding: 4px 12px;
-    border-radius: var(--radius-full);
-    font-size: 0.75rem;
-    background: var(--bg-glass);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-subtle);
-}
-
-.discover-actions.inline-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    padding-top: 20px;
-    margin-top: 20px;
-    border-top: 1px solid var(--border-subtle);
-}
-
-.discover-action-btn {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all var(--transition-base);
-    cursor: pointer;
-    border: 2px solid;
-    background: var(--bg-card);
-}
-
-.discover-action-btn.skip {
-    background: transparent;
-    border-color: var(--accent-red);
-    color: var(--accent-red);
-}
-
-.discover-action-btn.skip:hover {
-    background: rgba(239, 68, 68, 0.15);
-    transform: scale(1.1);
-}
-
-.discover-action-btn.superlike {
-    background: transparent;
-    border-color: var(--accent-cyan);
-    color: var(--accent-cyan);
-    width: 50px;
-    height: 50px;
-}
-
-.discover-action-btn.superlike:hover {
-    background: rgba(6, 182, 212, 0.15);
-    transform: scale(1.1);
-}
-
-.discover-action-btn.like {
-    background: transparent;
-    border-color: var(--accent-green);
-    color: var(--accent-green);
-}
-
-.discover-action-btn.like:hover {
-    background: rgba(16, 185, 129, 0.15);
-    transform: scale(1.1);
-}
-
+/* Base Cosmic Variables for this view */
 .discover-page {
-    max-width: 1000px;
+    --cosmic-bg: #0b0618;
+    --cosmic-panel: rgba(20, 10, 40, 0.7);
+    --border-gold: #e2b764;
+    --border-purple: #9d4edd;
+    --glow-gold: rgba(226, 183, 100, 0.4);
+    --glow-purple: rgba(157, 78, 221, 0.5);
+    max-width: 1300px;
     margin: 0 auto;
 }
 
-.discover-layout {
-    display: grid;
-    grid-template-columns: 1fr 300px;
-    gap: 32px;
-    align-items: start;
-}
-
-/* Make sure the feed container spans 100% of its grid cell */
-.discover-feed-container {
-    width: 100%;
-}
-
-.discover-sidebar {
-    position: sticky;
-    top: 80px;
-}
-
-.suggested-profiles-card {
-    padding: 20px;
-    background: var(--bg-card);
-    border-radius: var(--radius-lg);
-}
-
-.suggested-title {
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-bottom: 20px;
-    color: var(--text-primary);
-}
-
-.suggested-list {
+/* User's Fixed Profile (Left Panel) */
+.user-cosmic-panel {
+    background: var(--cosmic-panel);
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5), 0 10px 30px rgba(0, 0, 0, 0.3);
+    height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    padding: 30px 20px;
+    position: relative;
+    overflow: hidden;
 }
 
-.suggested-item {
+.user-cosmic-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--border-purple), transparent);
+    opacity: 0.5;
+}
+
+.user-profile-header {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 15px;
+    margin-bottom: 30px;
 }
 
-.suggested-avatar {
-    width: 44px;
-    height: 44px;
+.user-profile-avatar-wrap {
+    position: relative;
+}
+
+.user-profile-avatar {
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
+    border: 2px solid var(--border-purple);
+    box-shadow: 0 0 15px var(--glow-purple);
     object-fit: cover;
-    border: 2px solid var(--border-subtle);
 }
 
-.suggested-info {
-    flex: 1;
-    min-width: 0;
+.user-profile-zodiac {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-purple);
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
 }
 
-.suggested-name {
-    font-size: 0.9rem;
+.user-profile-info-compact h3 {
+    font-size: 1.1rem;
+    margin-bottom: 2px;
     font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
-.suggested-details {
-    font-size: 0.75rem;
+.user-profile-info-compact p {
+    font-size: 0.8rem;
     color: var(--text-muted);
 }
 
-.btn-icon-small {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
+.user-traits {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
-    cursor: pointer;
-    transition: all var(--transition-base);
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: auto;
 }
 
-.btn-icon-small:hover {
-    background: var(--accent-purple);
-    color: white;
-    border-color: var(--accent-purple);
-}
-
-/* Relationship Status Tag */
-.relationship-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    background: var(--bg-glass);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-full);
-    font-size: 0.8rem;
-    color: var(--text-primary);
-    margin-bottom: 20px;
-    font-weight: 500;
-}
-
-/* Mutual Circle Section */
-.mutual-circle-section {
+.user-trait {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 12px 16px;
-    background: var(--bg-glass);
-    border-radius: var(--radius-md);
-    margin-bottom: 20px;
-    cursor: pointer;
-    transition: all var(--transition-base);
-    border: 1px solid var(--border-subtle);
-}
-
-.mutual-circle-section:hover {
-    border-color: var(--accent-purple);
-    background: rgba(139, 92, 246, 0.05);
-}
-
-.mutual-avatars {
-    display: flex;
-    align-items: center;
-}
-
-.mutual-avatar-img {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 2px solid var(--bg-card);
-    margin-left: -10px;
-    object-fit: cover;
-}
-
-.mutual-avatar-img:first-child {
-    margin-left: 0;
-}
-
-.mutual-avatar-more {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--bg-input);
-    border: 2px solid var(--bg-card);
-    margin-left: -10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.65rem;
-    font-weight: 700;
-    z-index: 1;
-}
-
-.mutual-text {
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     color: var(--text-secondary);
 }
 
-.mutual-text span {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+.user-trait svg {
+    color: var(--text-muted);
 }
 
-/* Chat Popup Overlay */
-.chat-popup-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(4px);
-    z-index: 1000;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 20px;
-}
-
-.chat-popup-content {
+.btn-edit-prefs {
     width: 100%;
-    max-width: 440px;
-    background: var(--bg-card);
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding: 12px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-edit-prefs:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+
+/* Center Panel (Slot Machine Chassis) */
+.slot-machine-chassis {
+    position: relative;
+    background: linear-gradient(180deg, #1f0b42 0%, #0d061c 100%);
+    border-radius: var(--radius-xl);
+    border: 3px solid var(--border-gold);
+    box-shadow: 0 0 40px rgba(226, 183, 100, 0.15), inset 0 0 30px rgba(0, 0, 0, 0.8);
+    height: 100%;
     display: flex;
     flex-direction: column;
+    padding: 30px 20px 80px 20px;
+    /* Room for bottom button */
+}
+
+/* The actual spinning window */
+.slot-reel-viewport {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.9);
     overflow: hidden;
-    max-height: 80vh;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 10px;
+
+    mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
 }
 
-.chat-popup-header {
+/* Center highlighting laser */
+.slot-reel-viewport::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 140px;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, transparent, rgba(226, 183, 100, 0.1), transparent);
+    border-top: 2px solid rgba(226, 183, 100, 0.4);
+    border-bottom: 2px solid rgba(226, 183, 100, 0.4);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.slot-reel-track {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--border-subtle);
-    background: var(--bg-glass);
+    gap: 20px;
+    width: 100%;
+    padding: 180px 0;
+    /* Huge padding so default transform lands in middle */
 }
 
-.chat-popup-user {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.slot-reel-track.is-blurry {
+    filter: blur(5px) drop-shadow(0 0 10px var(--glow-gold));
+    transition: filter 0.3s ease;
 }
 
-.chat-popup-user img {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
+.slot-reel-track:not(.is-blurry) {
+    filter: blur(0px);
+    transition: filter 0.8s ease;
+}
+
+/* Individual Reel Candidate Profile (Now just an image) */
+.slot-candidate-card {
+    width: 100%;
+    height: 140px;
+    min-height: 140px;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s;
+    opacity: 0.6;
+    transform: scale(0.95);
+    border: 2px solid transparent;
+}
+
+.slot-candidate-card img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
 }
 
-.chat-popup-user h4 {
-    font-size: 1rem;
-    margin-bottom: 2px;
+.slot-candidate-card.active-result {
+    opacity: 1;
+    transform: scale(1.05);
+    border-color: var(--border-gold);
+    box-shadow: 0 0 20px var(--glow-gold);
+    z-index: 5;
 }
 
-.chat-popup-user span {
-    font-size: 0.75rem;
-    color: var(--accent-green);
+/* Find Match Base Button inside chassis */
+.spin-machine-base {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    background: linear-gradient(180deg, #4c1d95, #2e1065);
+    border: 3px solid var(--border-gold);
+    border-radius: 16px;
+    padding: 15px 30px;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), inset 0 2px 10px rgba(255, 255, 255, 0.3);
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    transition: all 0.1s;
     display: flex;
+    justify-content: center;
     align-items: center;
-    gap: 4px;
+    gap: 10px;
 }
 
-.chat-popup-user span::before {
-    content: '';
-    display: block;
-    width: 6px;
-    height: 6px;
-    background: var(--accent-green);
-    border-radius: 50%;
+.spin-machine-base:active:not(:disabled) {
+    transform: translateX(-50%) translateY(4px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.8);
 }
 
-.chat-popup-body {
-    padding: 20px;
-    flex: 1;
-    overflow-y: auto;
+.spin-machine-base:disabled {
+    opacity: 0.7;
+    filter: grayscale(0.5);
+    cursor: not-allowed;
+}
+
+
+/* -------------------------------------
+   RIGHT PANEL: PHONE REVEAL
+-------------------------------------- */
+.phone-reveal-panel {
+    background: var(--cosmic-panel);
+    border-radius: 40px;
+    /* Looks like a phone rounded edge */
+    border: 2px solid var(--border-purple);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8), 0 0 25px var(--glow-purple);
+    height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-}
-
-.chat-popup-mutuals {
+    padding: 30px 20px;
+    position: relative;
+    overflow: hidden;
     text-align: center;
-    font-size: 0.8rem;
+}
+
+/* Screen reflection */
+.phone-reveal-panel::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(to bottom right,
+            rgba(255, 255, 255, 0.1) 0%,
+            transparent 40%,
+            transparent 100%);
+    pointer-events: none;
+    transform: rotate(30deg);
+}
+
+.phone-reveal-panel.empty-state {
+    justify-content: center;
+    align-items: center;
     color: var(--text-muted);
-    background: var(--bg-glass);
-    padding: 8px 12px;
-    border-radius: var(--radius-full);
-    align-self: center;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
 }
 
-.chat-message {
-    padding: 12px 16px;
-    border-radius: 16px;
-    max-width: 80%;
-    font-size: 0.9rem;
-    line-height: 1.4;
+.match-reveal-avatars {
+    position: relative;
+    margin: 20px auto 30px auto;
+    width: 140px;
+    height: 140px;
 }
 
-.chat-message.received {
-    background: var(--bg-input);
-    color: var(--text-primary);
-    align-self: flex-start;
-    border-bottom-left-radius: 4px;
-}
-
-.chat-popup-footer {
-    padding: 16px 20px;
-    border-top: 1px solid var(--border-subtle);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--bg-glass);
-}
-
-.chat-popup-footer input {
-    flex: 1;
-    padding: 12px 16px;
-    border-radius: var(--radius-full);
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-input);
-    color: var(--text-primary);
-    font-size: 0.9rem;
-    transition: all var(--transition-base);
-}
-
-.chat-popup-footer input:focus {
-    border-color: var(--accent-purple);
-    outline: none;
-}
-
-.chat-send-btn {
-    width: 44px;
-    height: 44px;
+.reveal-avatar {
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
-    background: var(--gradient-primary);
+    object-fit: cover;
+    border: 4px solid var(--border-purple);
+    box-shadow: 0 0 30px var(--glow-purple);
+    position: relative;
+    z-index: 2;
+}
+
+.reveal-score-badge {
+    position: absolute;
+    top: 5px;
+    right: -10px;
+    width: 50px;
+    height: 50px;
+    background: var(--cosmic-bg);
+    border: 2px solid var(--border-gold);
     color: white;
-    border: none;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    z-index: 4;
+    box-shadow: 0 0 15px var(--glow-gold);
+}
+
+.match-reveal-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.match-reveal-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.match-reveal-subtitle svg {
+    color: var(--text-muted);
+}
+
+.match-stats-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.match-stat {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+}
+
+.btn-say-hi {
+    width: 100%;
+    padding: 15px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(90deg, #9d4edd, #c77dff);
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: none;
     cursor: pointer;
-    transition: all var(--transition-base);
+    box-shadow: 0 5px 20px var(--glow-purple);
+    transition: all 0.2s;
+    margin-top: auto;
 }
 
-.chat-send-btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+.btn-say-hi:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--glow-purple);
 }
 
-@media (max-width: 992px) {
-    .discover-layout {
+@keyframes pop-in {
+    0% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 1100px) {
+    .discover-cosmic-grid {
         grid-template-columns: 1fr;
+        height: auto;
+        max-height: none;
     }
 
-    .discover-sidebar {
-        display: none;
-    }
-}
-
-@media (max-width: 768px) {
-    .discover-filters {
-        grid-template-columns: 1fr;
+    .user-cosmic-panel {
+        height: auto;
+        margin-bottom: 20px;
     }
 
-    .discover-card-image {
-        height: 220px;
+    .slot-machine-chassis {
+        height: 600px;
+        margin-bottom: 20px;
     }
 
-    .discover-card-image img {
-        width: 110px;
-        height: 110px;
+    .phone-reveal-panel {
+        min-height: 500px;
     }
 }

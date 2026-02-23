@@ -970,3 +970,152 @@
         font-size: 1.5rem;
     }
 }
+/* Single Mode Styles */
+.match-profiles.single-mode {
+    justify-content: center;
+}
+
+.profile-card.centered-card {
+    max-width: 400px;
+    margin: 0;
+}
+
+.add-partner-placeholder {
+    flex: 1;
+    max-width: 400px;
+    padding: 40px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    border: 2px dashed var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.add-partner-placeholder:hover {
+    border-color: var(--accent-purple);
+    background: rgba(139, 92, 246, 0.05);
+    transform: translateY(-4px);
+}
+
+.add-partner-icon-wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-purple);
+    margin-bottom: 12px;
+}
+
+.add-partner-placeholder h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.add-partner-placeholder p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.add-partner-btn {
+    margin-top: 8px;
+    padding: 10px 20px;
+}
+
+/* Cosmic Weather */
+.personal-cosmic-weather {
+    margin-top: 80px;
+    padding: 40px 0;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.personal-cosmic-weather .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 32px;
+    justify-content: center;
+}
+
+.weather-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.weather-card {
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.weather-tag {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    background: rgba(139, 92, 246, 0.15);
+    color: var(--accent-purple);
+    border-radius: 4px;
+}
+
+.weather-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.weather-card p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.weather-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.weather-stat span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.stat-bar {
+    height: 6px;
+    background: var(--bg-input);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.stat-fill {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: 3px;
+}
+
+/* Results single mode tweaks */
+.birth-charts-grid.single-chart {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin: 0 auto;
+}

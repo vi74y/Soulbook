@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { Home, Compass, Sun, MessageCircle, User, Settings, LogOut, Star } from 'lucide-react';
+import { Home, Compass, Sun, MessageCircle, User, Settings, LogOut, Star, Mail } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { zodiacSigns } from '../data/mockData';
 import './Sidebar.css';
@@ -18,6 +18,7 @@ export default function Sidebar({ isOpen, onClose }) {
         { path: '/discover', icon: Compass, label: 'Discover' },
         { path: '/horoscope', icon: Sun, label: 'Horoscope' },
         { path: '/messages', icon: MessageCircle, label: 'Messages' },
+        { path: '/invitation-studio', icon: Mail, label: 'Create invitation' },
         { path: '/profile', icon: User, label: 'Profile' },
     ];
 

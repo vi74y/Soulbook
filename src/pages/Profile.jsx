@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { MapPin, Briefcase, GraduationCap, Edit3, Users, Heart, Camera } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { posts, zodiacSigns } from '../data/mockData';
@@ -6,7 +7,11 @@ import PostCard from '../components/PostCard';
 import './Profile.css';
 
 export default function Profile() {
-    const { user } = useAuth();
+    const { user: authUser } = useAuth();
+    const location = useLocation();
+    const user = location.state?.targetUser || authUser;
+    const isCurrentUser = authUser?.id === user?.id;
+
     const [activeTab, setActiveTab] = useState('posts');
     const zodiac = zodiacSigns.find(z => z.name === user?.zodiac);
     const userPosts = posts.filter(p => p.userId === user?.id);
@@ -30,9 +35,11 @@ export default function Profile() {
                     <div className="profile-details">
                         <div className="profile-name-row">
                             <h1 className="profile-name">{user?.name}</h1>
-                            <button className="btn-secondary profile-edit-btn">
-                                <Edit3 size={16} /> Edit Profile
-                            </button>
+                            {isCurrentUser && (
+                                <button className="btn-secondary profile-edit-btn">
+                                    <Edit3 size={16} /> Edit Profile
+                                </button>
+                            )}
                         </div>
                         <p className="profile-bio">{user?.bio}</p>
                         <div className="profile-meta-row">

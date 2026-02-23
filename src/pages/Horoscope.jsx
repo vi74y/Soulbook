@@ -95,11 +95,13 @@ export default function Horoscope() {
 
     const [boyProfile, setBoyProfile] = useState(defaultBoyProfile);
     const [girlProfile, setGirlProfile] = useState(defaultGirlProfile);
+    const [hasPartner, setHasPartner] = useState(!!targetUser);
 
     // Initialize state with real user / target data if available
     useEffect(() => {
         // If we came from discover, put target in right slot, me in left slot
         if (targetUser) {
+            setHasPartner(true);
             setGirlProfile({
                 name: targetUser.name,
                 age: targetUser.age,
@@ -124,6 +126,19 @@ export default function Horoscope() {
                 });
                 setBoyData(prev => ({ ...prev, dob: myProfile.dob || '1998-03-15', place: myProfile.location?.split(',')[0] || 'Delhi' }));
             }
+        } else if (user) {
+            // Default to current user if no target
+            const myProfile = users.find(u => u.username === user.username) || user;
+            setBoyProfile({
+                name: myProfile.name,
+                age: myProfile.age || 28,
+                caste: myProfile.caste || 'Unknown',
+                education: myProfile.education || 'Graduate',
+                profession: myProfile.profession || 'Professional',
+                location: myProfile.location || 'India',
+                avatar: myProfile.avatar || 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=face',
+            });
+            setBoyData(prev => ({ ...prev, dob: myProfile.dob || '1998-03-15', place: myProfile.location?.split(',')[0] || 'Delhi' }));
         }
     }, [targetUser, user]);
 
@@ -203,8 +218,8 @@ export default function Horoscope() {
             </div>
 
             {/* Profile Cards */}
-            <div className="match-profiles">
-                <div className={`profile-card boy glass-card glow-border ${isAnimating ? 'animate-float-left' : ''}`}>
+            <div className={`match-profiles ${!hasPartner ? 'single-mode' : ''}`}>
+                <div className={`profile-card boy glass-card glow-border ${isAnimating ? 'animate-float-left' : ''} ${!hasPartner ? 'centered-card' : ''}`}>
                     <div className="profile-card-ribbon boy-ribbon">Groom</div>
                     <div className="profile-card-avatar-ring boy-ring">
                         <img src={boyProfile.avatar} alt={boyProfile.name} className="profile-card-avatar" />
@@ -222,30 +237,45 @@ export default function Horoscope() {
                     {boyNakshatra && <div className="profile-card-nakshatra">🌟 {boyNakshatra} Nakshatra</div>}
                 </div>
 
-                <div className="match-vs">
-                    <div className={`match-heart-circle ${isAnimating ? 'animate-pulse-heart' : ''}`}>
-                        <Heart size={28} fill={showResults ? '#ec4899' : 'none'} />
-                    </div>
-                    <span className="match-vs-text">VS</span>
-                </div>
+                {hasPartner ? (
+                    <>
+                        <div className="match-vs">
+                            <div className={`match-heart-circle ${isAnimating ? 'animate-pulse-heart' : ''}`}>
+                                <Heart size={28} fill={showResults ? '#ec4899' : 'none'} />
+                            </div>
+                            <span className="match-vs-text">VS</span>
+                        </div>
 
-                <div className={`profile-card girl glass-card glow-border ${isAnimating ? 'animate-float-right' : ''}`}>
-                    <div className="profile-card-ribbon girl-ribbon">Bride</div>
-                    <div className="profile-card-avatar-ring girl-ring">
-                        <img src={girlProfile.avatar} alt={girlProfile.name} className="profile-card-avatar" />
-                        {girlZodiacData && <span className="profile-card-zodiac-badge">{girlZodiacData.symbol}</span>}
+                        <div className={`profile-card girl glass-card glow-border ${isAnimating ? 'animate-float-right' : ''}`}>
+                            <div className="profile-card-ribbon girl-ribbon">Bride</div>
+                            <div className="profile-card-avatar-ring girl-ring">
+                                <img src={girlProfile.avatar} alt={girlProfile.name} className="profile-card-avatar" />
+                                {girlZodiacData && <span className="profile-card-zodiac-badge">{girlZodiacData.symbol}</span>}
+                            </div>
+                            <h3 className="profile-card-name">{girlProfile.name}</h3>
+                            <span className="profile-card-age">{girlProfile.age} years</span>
+                            {girlZodiac && <span className="profile-card-sign girl-sign">{girlZodiacData?.symbol} {girlZodiac}</span>}
+                            <div className="profile-card-details">
+                                <div className="profile-card-detail"><GraduationCap size={14} />{girlProfile.education}</div>
+                                <div className="profile-card-detail"><Briefcase size={14} />{girlProfile.profession}</div>
+                                <div className="profile-card-detail"><MapPin size={14} />{girlProfile.location}</div>
+                                <div className="profile-card-detail"><Star size={14} />{girlProfile.caste}</div>
+                            </div>
+                            {girlNakshatra && <div className="profile-card-nakshatra">🌟 {girlNakshatra} Nakshatra</div>}
+                        </div>
+                    </>
+                ) : (
+                    <div className="add-partner-placeholder glass-card glow-border" onClick={() => setHasPartner(true)}>
+                        <div className="add-partner-icon-wrap">
+                            <X size={32} className="add-partner-plus" style={{ transform: 'rotate(45deg)' }} />
+                        </div>
+                        <h3>Add Partner</h3>
+                        <p>Select a partner to check cosmic compatibility</p>
+                        <button className="btn-secondary add-partner-btn">
+                            <Star size={16} /> Choose from Discover
+                        </button>
                     </div>
-                    <h3 className="profile-card-name">{girlProfile.name}</h3>
-                    <span className="profile-card-age">{girlProfile.age} years</span>
-                    {girlZodiac && <span className="profile-card-sign girl-sign">{girlZodiacData?.symbol} {girlZodiac}</span>}
-                    <div className="profile-card-details">
-                        <div className="profile-card-detail"><GraduationCap size={14} />{girlProfile.education}</div>
-                        <div className="profile-card-detail"><Briefcase size={14} />{girlProfile.profession}</div>
-                        <div className="profile-card-detail"><MapPin size={14} />{girlProfile.location}</div>
-                        <div className="profile-card-detail"><Star size={14} />{girlProfile.caste}</div>
-                    </div>
-                    {girlNakshatra && <div className="profile-card-nakshatra">🌟 {girlNakshatra} Nakshatra</div>}
-                </div>
+                )}
             </div>
 
             {/* Birth Entry Form */}
@@ -256,7 +286,7 @@ export default function Horoscope() {
                 <div className="birth-form-grid">
                     {/* Boy's Details */}
                     <div className="birth-form-col">
-                        <h4 className="birth-col-label boy-label">👨 Groom's Details</h4>
+                        <h4 className="birth-col-label boy-label">👨 {hasPartner ? "Groom's Details" : "Your Details"}</h4>
                         <div className="birth-field">
                             <label>Date of Birth</label>
                             <div className="birth-input-wrap">
@@ -287,50 +317,87 @@ export default function Horoscope() {
                         </div>
                     </div>
 
-                    <div className="birth-form-divider" />
-
-                    {/* Girl's Details */}
-                    <div className="birth-form-col">
-                        <h4 className="birth-col-label girl-label">👩 Bride's Details</h4>
-                        <div className="birth-field">
-                            <label>Date of Birth</label>
-                            <div className="birth-input-wrap">
-                                <Calendar size={16} />
-                                <input type="date" value={girlData.dob} onChange={e => setGirlData(prev => ({ ...prev, dob: e.target.value }))} style={{ colorScheme: 'dark' }} />
-                            </div>
-                        </div>
-                        <div className="birth-field">
-                            <label>Birth Time</label>
-                            <div className="birth-input-wrap">
-                                <Clock size={16} />
-                                <input type="time" value={girlData.time} onChange={e => setGirlData(prev => ({ ...prev, time: e.target.value }))} style={{ colorScheme: 'dark' }} />
-                            </div>
-                        </div>
-                        <div className="birth-field">
-                            <label>Birth Place</label>
-                            <div className="birth-input-wrap autocomplete-wrap">
-                                <MapPin size={16} />
-                                <input type="text" placeholder="Type city..." value={girlData.place} onChange={e => handlePlaceInput(e.target.value, false)} onBlur={() => setTimeout(() => setGirlPlaceSuggestions([]), 200)} />
-                                {girlPlaceSuggestions.length > 0 && (
-                                    <div className="autocomplete-dropdown">
-                                        {girlPlaceSuggestions.map(c => (
-                                            <div key={c} className="autocomplete-item" onMouseDown={() => selectPlace(c, false)}>{c}</div>
-                                        ))}
+                    {hasPartner && (
+                        <>
+                            <div className="birth-form-divider" />
+                            <div className="birth-form-col">
+                                <h4 className="birth-col-label girl-label">👩 Bride's Details</h4>
+                                <div className="birth-field">
+                                    <label>Date of Birth</label>
+                                    <div className="birth-input-wrap">
+                                        <Calendar size={16} />
+                                        <input type="date" value={girlData.dob} onChange={e => setGirlData(prev => ({ ...prev, dob: e.target.value }))} style={{ colorScheme: 'dark' }} />
                                     </div>
-                                )}
+                                </div>
+                                <div className="birth-field">
+                                    <label>Birth Time</label>
+                                    <div className="birth-input-wrap">
+                                        <Clock size={16} />
+                                        <input type="time" value={girlData.time} onChange={e => setGirlData(prev => ({ ...prev, time: e.target.value }))} style={{ colorScheme: 'dark' }} />
+                                    </div>
+                                </div>
+                                <div className="birth-field">
+                                    <label>Birth Place</label>
+                                    <div className="birth-input-wrap autocomplete-wrap">
+                                        <MapPin size={16} />
+                                        <input type="text" placeholder="Type city..." value={girlData.place} onChange={e => handlePlaceInput(e.target.value, false)} onBlur={() => setTimeout(() => setGirlPlaceSuggestions([]), 200)} />
+                                        {girlPlaceSuggestions.length > 0 && (
+                                            <div className="autocomplete-dropdown">
+                                                {girlPlaceSuggestions.map(c => (
+                                                    <div key={c} className="autocomplete-item" onMouseDown={() => selectPlace(c, false)}>{c}</div>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    </div>
+                        </>
+                    )}
                 </div>
 
                 <button className="btn-primary match-check-btn" onClick={handleCheckCompatibility} disabled={isAnimating}>
                     {isAnimating ? (
                         <><span className="spinner" /> Analyzing cosmic alignment...</>
                     ) : (
-                        <><Zap size={20} /> Check Compatibility</>
+                        <><Zap size={20} /> {hasPartner ? "Check Compatibility" : "Generate Personal Chart"}</>
                     )}
                 </button>
             </div>
+
+            {!hasPartner && !showResults && (
+                <div className="personal-cosmic-weather animate-slide-up">
+                    <h2 className="section-title"><Sparkles size={24} /> Your Cosmic Weather</h2>
+                    <div className="weather-grid">
+                        <div className="weather-card glass-card">
+                            <span className="weather-tag">Daily</span>
+                            <h3>Focus & Clarity</h3>
+                            <p>Mercury aligns with your Moon today, bringing exceptional clarity to complex conversations. It's a great day for signing contracts or expressing feelings.</p>
+                            <div className="weather-stat">
+                                <span>Luck</span>
+                                <div className="stat-bar"><div className="stat-fill" style={{ width: '85%' }}></div></div>
+                            </div>
+                        </div>
+                        <div className="weather-card glass-card">
+                            <span className="weather-tag">Weekly</span>
+                            <h3>Creative Surge</h3>
+                            <p>Venus enters your second house this week, sparking a massive creative surge and potential financial gains through artistic pursuits.</p>
+                            <div className="weather-stat">
+                                <span>Energy</span>
+                                <div className="stat-bar"><div className="stat-fill" style={{ width: '70%' }}></div></div>
+                            </div>
+                        </div>
+                        <div className="weather-card glass-card">
+                            <span className="weather-tag">Monthly</span>
+                            <h3>Major Shift</h3>
+                            <p>A significant planetary shift in mid-month points toward a change in your living situation or a deep internal realization that changes your path.</p>
+                            <div className="weather-stat">
+                                <span>Love</span>
+                                <div className="stat-bar"><div className="stat-fill" style={{ width: '92%' }}></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* Animation Overlay */}
             {isAnimating && (
@@ -387,8 +454,8 @@ export default function Horoscope() {
                 <div className="match-results animate-slide-up">
                     {/* Birth Charts Side-by-Side */}
                     <div className="birth-charts-section">
-                        <h3 className="results-section-title gradient-text">📊 Birth Chart Comparison</h3>
-                        <div className="birth-charts-grid">
+                        <h3 className="results-section-title gradient-text">📊 {hasPartner ? "Birth Chart Comparison" : "Your Birth Chart Analysis"}</h3>
+                        <div className={`birth-charts-grid ${!hasPartner ? 'single-chart' : ''}`}>
                             <div className="birth-chart-card glass-card">
                                 <h4 className="chart-card-name">{boyProfile.name}</h4>
                                 <div className="chart-visual">
@@ -415,121 +482,127 @@ export default function Horoscope() {
                                 </div>
                             </div>
 
-                            <div className="birth-chart-card glass-card">
-                                <h4 className="chart-card-name">{girlProfile.name}</h4>
-                                <div className="chart-visual">
-                                    <div className="chart-rashi-grid">
-                                        {Array.from({ length: 12 }).map((_, i) => (
-                                            <div key={i} className={`rashi-cell ${i === 0 ? 'lagna-cell' : ''}`}>
-                                                <span className="rashi-num">{i + 1}</span>
-                                                {i === 0 && <span className="rashi-label">Lagna</span>}
-                                                {i === 6 && <span className="rashi-planet">☀️</span>}
-                                                {i === 2 && <span className="rashi-planet">🌙</span>}
-                                                {i === 4 && <span className="rashi-planet">♂️</span>}
-                                                {i === 8 && <span className="rashi-planet">♀️</span>}
-                                                {i === 11 && <span className="rashi-planet">♃</span>}
+                            {hasPartner && (
+                                <div className="birth-chart-card glass-card">
+                                    <h4 className="chart-card-name">{girlProfile.name}</h4>
+                                    <div className="chart-visual">
+                                        <div className="chart-rashi-grid">
+                                            {Array.from({ length: 12 }).map((_, i) => (
+                                                <div key={i} className={`rashi-cell ${i === 0 ? 'lagna-cell' : ''}`}>
+                                                    <span className="rashi-num">{i + 1}</span>
+                                                    {i === 0 && <span className="rashi-label">Lagna</span>}
+                                                    {i === 6 && <span className="rashi-planet">☀️</span>}
+                                                    {i === 2 && <span className="rashi-planet">🌙</span>}
+                                                    {i === 4 && <span className="rashi-planet">♂️</span>}
+                                                    {i === 8 && <span className="rashi-planet">♀️</span>}
+                                                    {i === 11 && <span className="rashi-planet">♃</span>}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                    <div className="chart-details">
+                                        <div className="chart-detail-row"><span>Rashi:</span><strong>{girlZodiac}</strong></div>
+                                        <div className="chart-detail-row"><span>Nakshatra:</span><strong>{girlNakshatra}</strong></div>
+                                        <div className="chart-detail-row"><span>DOB:</span><strong>{girlData.dob}</strong></div>
+                                        <div className="chart-detail-row"><span>Time:</span><strong>{girlData.time}</strong></div>
+                                        <div className="chart-detail-row"><span>Place:</span><strong>{girlData.place}</strong></div>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
+                    {hasPartner && (
+                        <>
+                            {/* Nakshatra Porutham */}
+                            <div className="porutham-section">
+                                <h3 className="results-section-title gradient-text">🕉️ Nakshatra Porutham ({totalPoruthScore}/{maxPoruthScore})</h3>
+                                <div className="porutham-grid">
+                                    {poruthams.map((p, idx) => (
+                                        <div key={idx} className={`porutham-card glass-card ${p.pass ? 'porutham-pass' : 'porutham-fail'}`}>
+                                            <div className="porutham-icon">
+                                                {p.pass ? <Check size={18} /> : <X size={18} />}
                                             </div>
-                                        ))}
-                                    </div>
-                                </div>
-                                <div className="chart-details">
-                                    <div className="chart-detail-row"><span>Rashi:</span><strong>{girlZodiac}</strong></div>
-                                    <div className="chart-detail-row"><span>Nakshatra:</span><strong>{girlNakshatra}</strong></div>
-                                    <div className="chart-detail-row"><span>DOB:</span><strong>{girlData.dob}</strong></div>
-                                    <div className="chart-detail-row"><span>Time:</span><strong>{girlData.time}</strong></div>
-                                    <div className="chart-detail-row"><span>Place:</span><strong>{girlData.place}</strong></div>
+                                            <div className="porutham-info">
+                                                <span className="porutham-name">{p.name}</span>
+                                                <span className="porutham-desc">{p.desc}</span>
+                                            </div>
+                                            <div className="porutham-score">
+                                                <span className="porutham-score-num">{p.score}/{p.max}</span>
+                                            </div>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
-                        </div>
-                    </div>
 
-                    {/* Nakshatra Porutham */}
-                    <div className="porutham-section">
-                        <h3 className="results-section-title gradient-text">🕉️ Nakshatra Porutham ({totalPoruthScore}/{maxPoruthScore})</h3>
-                        <div className="porutham-grid">
-                            {poruthams.map((p, idx) => (
-                                <div key={idx} className={`porutham-card glass-card ${p.pass ? 'porutham-pass' : 'porutham-fail'}`}>
-                                    <div className="porutham-icon">
-                                        {p.pass ? <Check size={18} /> : <X size={18} />}
+                            {/* Zodiac Compatibility Score */}
+                            <div className="compat-score-section glass-card glow-border">
+                                <h3>Zodiac Compatibility</h3>
+                                <div className="compat-visual">
+                                    <div className="compat-sign-display">
+                                        <span className="compat-sign-big">{boyZodiacData?.symbol}</span>
+                                        <span>{boyZodiac}</span>
                                     </div>
-                                    <div className="porutham-info">
-                                        <span className="porutham-name">{p.name}</span>
-                                        <span className="porutham-desc">{p.desc}</span>
+                                    <div className="compat-score-ring">
+                                        <svg viewBox="0 0 120 120">
+                                            <circle cx="60" cy="60" r="52" className="compat-ring-bg" />
+                                            <circle cx="60" cy="60" r="52" className="compat-ring-fill"
+                                                style={{
+                                                    strokeDasharray: `${2 * Math.PI * 52}`,
+                                                    strokeDashoffset: `${2 * Math.PI * 52 * (1 - compatScore / 100)}`,
+                                                }}
+                                            />
+                                        </svg>
+                                        <span className="compat-score-center">{compatScore}%</span>
                                     </div>
-                                    <div className="porutham-score">
-                                        <span className="porutham-score-num">{p.score}/{p.max}</span>
+                                    <div className="compat-sign-display">
+                                        <span className="compat-sign-big">{girlZodiacData?.symbol}</span>
+                                        <span>{girlZodiac}</span>
                                     </div>
                                 </div>
-                            ))}
-                        </div>
-                    </div>
+                            </div>
 
-                    {/* Zodiac Compatibility Score */}
-                    <div className="compat-score-section glass-card glow-border">
-                        <h3>Zodiac Compatibility</h3>
-                        <div className="compat-visual">
-                            <div className="compat-sign-display">
-                                <span className="compat-sign-big">{boyZodiacData?.symbol}</span>
-                                <span>{boyZodiac}</span>
-                            </div>
-                            <div className="compat-score-ring">
-                                <svg viewBox="0 0 120 120">
-                                    <circle cx="60" cy="60" r="52" className="compat-ring-bg" />
-                                    <circle cx="60" cy="60" r="52" className="compat-ring-fill"
-                                        style={{
-                                            strokeDasharray: `${2 * Math.PI * 52}`,
-                                            strokeDashoffset: `${2 * Math.PI * 52 * (1 - compatScore / 100)}`,
-                                        }}
-                                    />
-                                </svg>
-                                <span className="compat-score-center">{compatScore}%</span>
-                            </div>
-                            <div className="compat-sign-display">
-                                <span className="compat-sign-big">{girlZodiacData?.symbol}</span>
-                                <span>{girlZodiac}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* AI Verdict */}
-                    {(() => {
-                        const verdict = getAIVerdict();
-                        return (
-                            <div className="ai-verdict glass-card" style={{ borderColor: verdict.color }}>
-                                <div className="ai-verdict-header">
-                                    <div className="ai-verdict-badge" style={{ background: verdict.color }}>
-                                        <Sparkles size={18} /> AI Verdict
+                            {/* AI Verdict */}
+                            {(() => {
+                                const verdict = getAIVerdict();
+                                return (
+                                    <div className="ai-verdict glass-card" style={{ borderColor: verdict.color }}>
+                                        <div className="ai-verdict-header">
+                                            <div className="ai-verdict-badge" style={{ background: verdict.color }}>
+                                                <Sparkles size={18} /> AI Verdict
+                                            </div>
+                                            <h2 className="ai-verdict-title" style={{ color: verdict.color }}>
+                                                {verdict.emoji} {verdict.title}
+                                            </h2>
+                                        </div>
+                                        <p className="ai-verdict-text">{verdict.text}</p>
+                                        <div className="ai-verdict-stats">
+                                            <div className="verdict-stat">
+                                                <span className="verdict-stat-label">Zodiac Match</span>
+                                                <span className="verdict-stat-value" style={{ color: verdict.color }}>{compatScore}%</span>
+                                            </div>
+                                            <div className="verdict-stat">
+                                                <span className="verdict-stat-label">Porutham Score</span>
+                                                <span className="verdict-stat-value" style={{ color: verdict.color }}>{totalPoruthScore}/{maxPoruthScore}</span>
+                                            </div>
+                                            <div className="verdict-stat">
+                                                <span className="verdict-stat-label">Criteria Passed</span>
+                                                <span className="verdict-stat-value" style={{ color: verdict.color }}>{passedCount}/{PORUTHAM.length}</span>
+                                            </div>
+                                            <div className="verdict-stat">
+                                                <span className="verdict-stat-label">Boy Nakshatra</span>
+                                                <span className="verdict-stat-value">{boyNakshatra}</span>
+                                            </div>
+                                            <div className="verdict-stat">
+                                                <span className="verdict-stat-label">Girl Nakshatra</span>
+                                                <span className="verdict-stat-value">{girlNakshatra}</span>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <h2 className="ai-verdict-title" style={{ color: verdict.color }}>
-                                        {verdict.emoji} {verdict.title}
-                                    </h2>
-                                </div>
-                                <p className="ai-verdict-text">{verdict.text}</p>
-                                <div className="ai-verdict-stats">
-                                    <div className="verdict-stat">
-                                        <span className="verdict-stat-label">Zodiac Match</span>
-                                        <span className="verdict-stat-value" style={{ color: verdict.color }}>{compatScore}%</span>
-                                    </div>
-                                    <div className="verdict-stat">
-                                        <span className="verdict-stat-label">Porutham Score</span>
-                                        <span className="verdict-stat-value" style={{ color: verdict.color }}>{totalPoruthScore}/{maxPoruthScore}</span>
-                                    </div>
-                                    <div className="verdict-stat">
-                                        <span className="verdict-stat-label">Criteria Passed</span>
-                                        <span className="verdict-stat-value" style={{ color: verdict.color }}>{passedCount}/{PORUTHAM.length}</span>
-                                    </div>
-                                    <div className="verdict-stat">
-                                        <span className="verdict-stat-label">Boy Nakshatra</span>
-                                        <span className="verdict-stat-value">{boyNakshatra}</span>
-                                    </div>
-                                    <div className="verdict-stat">
-                                        <span className="verdict-stat-label">Girl Nakshatra</span>
-                                        <span className="verdict-stat-value">{girlNakshatra}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        );
-                    })()}
+                                );
+                            })()}
+                        </>
+                    )}
                 </div>
             )}
         </div>
